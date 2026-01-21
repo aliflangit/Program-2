@@ -12,3 +12,5 @@ def cek_ganjil_genap():
 
 if __name__ == "__main__":
     cek_ganjil_genap()
+
+print("Program selesai.")
