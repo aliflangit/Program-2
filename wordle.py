@@ -19,12 +19,14 @@ def wordle_game():
     print("Tebak kata 5 huruf. Anda punya 5 kesempatan.")
     print("🟢 = benar posisi, 🟡 = ada tapi posisi salah, ⚫ = tidak ada")
 
-    for attempt in range(1, 6):
-        tebakan = input(f"Tebakan {attempt}/5: ").strip().upper()
-
-        if len(tebakan) != 5 or not tebakan.isalpha():
-            print("❌ Tebakan harus 5 huruf alfabet!")
-            continue
+    attempt = 1
+    while attempt <= 5:
+        while True:
+            tebakan = input(f"Tebakan {attempt}/5: ").strip().upper()
+            if len(tebakan) != 5 or not tebakan.isalpha():
+                print("❌ Tebakan harus 5 huruf alfabet!")
+                continue
+            break
 
         if tebakan == kata_rahasia:
             print("🎉 Selamat! Anda menebak benar! 🎉")
@@ -40,6 +42,7 @@ def wordle_game():
                 feedback.append("⚫")
 
         print("".join(feedback))
+        attempt += 1
 
     print(f"😢 Maaf, kesempatan habis. Kata yang benar adalah: {kata_rahasia}")
 
